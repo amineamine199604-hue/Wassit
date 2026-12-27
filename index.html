@@ -1,0 +1,131 @@
+<!doctype html><html lang="ar" dir="rtl" data-theme="light"><head><meta charset="utf-8"><title>وسيط Wassit</title>
+<meta name="claude:search" content="سوق لعروض بيع وكراء سكنات الألعاب. يرسل الزائر عرضه فتراجعه الإدارة قبل نشره. واجهة عربية ببطاقات ملونة حسب نوع العرض.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0);padding-bottom:env(safe-area-inset-bottom,0);--bg:#f1effc;--card:#fff;--ink:#1b1440;--mute:#625c8a;--line:#dcd8f3;--sale:#b86b00;--rent:#007c8c;--btn:#5b34e6;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#110c2b;--card:#1d1644;--ink:#f3f1ff;--mute:#aca6d8;--line:#362c70;--sale:#ffc14d;--rent:#41e0e8;--btn:#7551ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#110c2b;--card:#1d1644;--ink:#f3f1ff;--mute:#aca6d8;--line:#362c70;--sale:#ffc14d;--rent:#41e0e8;--btn:#7551ff;color-scheme:dark}
+*{box-sizing:inherit}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Cairo,Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:16px}
+header{background:linear-gradient(135deg,#3a1c9c,#7b3ff2 60%,#c23fc4);color:#fff;border-radius:24px;padding:28px 20px;position:relative;overflow:hidden}
+header::after{content:"";position:absolute;width:130px;height:130px;left:-20px;top:-30px;transform:rotate(45deg);border:18px solid #ffffff26;border-radius:24px}
+h1{font-weight:900;font-size:2.4rem;margin:0;line-height:1.3}header p{margin:4px 0 0}
+h2{font-size:1.2rem}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--card);padding:6px;border-radius:16px;margin:12px 0;border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,input,select,textarea{font:inherit;color:inherit;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+button{cursor:pointer;font-weight:700}nav button{border:0;padding:8px 4px}
+button[aria-pressed=true],button.p{background:var(--btn);border-color:var(--btn);color:#fff}
+:focus-visible{outline:3px solid var(--rent);outline-offset:2px}
+input,select,textarea{width:100%;margin-bottom:10px}
+#form,#gate{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}#form button,#gate button{width:100%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.grid>p{grid-column:1/-1;text-align:center;border:2px dashed var(--line);border-radius:20px;padding:36px 16px;color:var(--mute)}
+.c{--k:var(--sale);background:linear-gradient(color-mix(in srgb,var(--k) 18%,var(--card)),var(--card) 55%);border:2px solid var(--k);border-radius:20px 4px;padding:16px;overflow-wrap:anywhere}.c.r{--k:var(--rent)}
+.c b{font-size:1.3rem;font-weight:900}.c p{margin:4px 0;color:var(--mute);white-space:pre-wrap}.c p:nth-of-type(2){color:var(--k);font-size:1.4rem;font-weight:900}
+[hidden]{display:none!important}
+
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:2;grid-template-columns:repeat(4,1fr)}
+section:not([hidden]){animation:in .25s}@keyframes in{from{opacity:0;transform:translateX(var(--dx,30px))}}main{overflow-x:clip;min-height:100vh;touch-action:pan-y}
+.c img{width:100%;border-radius:12px;max-height:220px;object-fit:cover}
+#ad{overflow:hidden;white-space:nowrap;background:var(--btn);color:#fff;border-radius:12px;margin-top:10px;padding:8px}#ad span{display:inline-block;animation:mv 6s linear}@keyframes mv{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.top{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}.top select{width:auto;margin:0}
+dialog{background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:20px;width:min(92vw,480px)}
+.m{background:var(--bg);border-radius:12px;padding:6px 12px;margin:6px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+@media(prefers-reduced-motion:reduce){section,#ad span{animation:none!important}}
+#msg{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);border-radius:12px;padding:10px;text-align:center;z-index:5;margin:0}#msg:empty{display:none}
+#splash{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}#splash h1{font-size:3.5rem}#splash p{margin:0 0 20px;font-size:1.4rem;color:var(--mute)}
+</style><link rel="manifest" href="manifest.json"><meta name="theme-color" content="#5b34e6"><link rel="icon" href="icon-192.png"><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script><script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script></head><body><div id="splash"><svg viewBox="0 0 100 100" width="130" height="130" aria-hidden="true"><path d="M50 4 92 26v48L50 96 8 74V26z" fill="#5b34e6"/><path d="M24 36l12 30 14-24 14 24 12-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="23" r="7" fill="#ffc14d"/></svg><h1>وسيط</h1><p>Wassit</p><button class="p" id="enter">ابدأ · Commencer · Start</button></div><main>
+<div class="top"><select id="lang" aria-label="Language"><option value="0">العربية</option><option value="1">Français</option><option value="2">English</option></select><button id="theme" aria-label="theme">🌓</button></div>
+<header><svg viewBox="0 0 100 100" width="52" height="52" aria-hidden="true"><path d="M50 4 92 26v48L50 96 8 74V26z" fill="#5b34e6"/><path d="M24 36l12 30 14-24 14 24 12-30" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="23" r="7" fill="#ffc14d"/></svg><h1>وسيط Wassit</h1><p data-t="hi"></p></header>
+<div id="ad" hidden><span></span></div>
+<nav><button data-v="shop" data-t="shop"></button><button data-v="add" data-t="add"></button><button data-v="chat" data-t="chat"></button><button data-v="adm" data-t="adm"></button></nav>
+<p id="msg" role="status"></p>
+<section id="shop"><div class="row"><select id="f"></select><select id="fw"></select><input id="q"></div><div class="grid" id="list"></div></section>
+<section id="add" hidden><form id="form"><input name="title" required maxlength="80" data-p="title"><select name="type" id="type"></select><select name="w" id="w" required></select><input name="price" required maxlength="40" data-p="price"><input name="place" required maxlength="60" data-p="place"><input name="contact" type="tel" required maxlength="20" data-p="contact"><p data-t="nophone"></p><textarea name="desc" maxlength="400" data-p="desc"></textarea><label data-t="photo"></label><input type="file" id="file" accept="image/*" multiple><div class="row" id="prev"></div><button type="button" class="p" id="pubbtn" data-t="send"></button></form></section>
+<section id="chat" hidden><div class="row"><button id="openlogin" data-t="join"></button><button id="logout" data-t="out"></button></div><div id="thread"></div><input id="say" maxlength="300" data-p="write"><button class="p" id="sendmsg" data-t="send"></button></section>
+<section id="adm" hidden><div id="gate"><button class="p" id="go" data-t="enter"></button></div>
+<div id="panel" hidden><h2 data-t="adT"></h2><input id="adtext" maxlength="160"><div class="row"><button class="p" id="adpost" data-t="post"></button><button id="addel" data-t="del"></button></div>
+<h2 data-t="payset"></h2><input id="rip" inputmode="numeric" data-p="rip"><label data-t="feeR"></label><input id="feeR" type="number"><label data-t="feeS"></label><input id="feeS" type="number"><button class="p" id="savepay" data-t="save"></button><h2 data-t="orders"></h2><div class="grid" id="ord"></div><h2 data-t="pending"></h2><div class="grid" id="pend"></div><h2 data-t="users"></h2><div id="people"></div>
+<h2 data-t="msgs"></h2><select id="who"></select><div id="athread"></div><input id="reply" maxlength="300" data-p="write"><button class="p" id="sendreply" data-t="send"></button>
+<h2 data-t="pub"></h2><div class="grid" id="pub"></div></div></section>
+<dialog id="login"><input id="name" maxlength="30" data-p="name"><input id="email" type="email" autocomplete="email" placeholder="Email" dir="ltr"><input type="password" id="upw" data-p="upass"><p id="lmsg" role="status"></p><div class="row"><button class="p" id="join" data-t="join"></button><button id="lclose" data-t="close"></button></div></dialog>
+<dialog id="pay"><p id="payinfo" style="white-space:pre-wrap"></p><button id="copy" data-t="copy"></button><p data-t="receipt"></p><input type="file" id="rc" accept="image/*"><p id="pmsg" role="status"></p><div class="row"><button class="p" id="order" data-t="send"></button><button id="pclose" data-t="close"></button></div></dialog>
+<dialog id="dlg"><div id="coms"></div><p id="dmsg" role="status"></p><input id="com" maxlength="200" data-p="write"><div class="row"><button class="p" id="sendcom" data-t="send"></button><button id="close" data-t="close"></button></div></dialog>
+</main><script>
+const W=['أدرار,الشلف,الأغواط,أم البواقي,باتنة,بجاية,بسكرة,بشار,البليدة,البويرة,تمنراست,تبسة,تلمسان,تيارت,تيزي وزو,الجزائر,الجلفة,جيجل,سطيف,سعيدة,سكيكدة,سيدي بلعباس,عنابة,قالمة,قسنطينة,المدية,مستغانم,المسيلة,معسكر,ورقلة,وهران,البيض,إليزي,برج بوعريريج,بومرداس,الطارف,تندوف,تيسمسيلت,الوادي,خنشلة,سوق أهراس,تيبازة,ميلة,عين الدفلى,النعامة,عين تموشنت,غرداية,غليزان,تيميمون,برج باجي مختار,أولاد جلال,بني عباس,عين صالح,عين قزام,تقرت,جانت,المغير,المنيعة,أفلو,بريكة,القنطرة,بئر العاتر,العريشة,قصر الشلالة,عين وسارة,مسعد,قصر البخاري,بوسعادة,الأبيض سيدي الشيخ'.split(','),"Adrar,Chlef,Laghouat,Oum El Bouaghi,Batna,Béjaïa,Biskra,Béchar,Blida,Bouira,Tamanrasset,Tébessa,Tlemcen,Tiaret,Tizi Ouzou,Alger,Djelfa,Jijel,Sétif,Saïda,Skikda,Sidi Bel Abbès,Annaba,Guelma,Constantine,Médéa,Mostaganem,M'Sila,Mascara,Ouargla,Oran,El Bayadh,Illizi,Bordj Bou Arréridj,Boumerdès,El Tarf,Tindouf,Tissemsilt,El Oued,Khenchela,Souk Ahras,Tipaza,Mila,Aïn Defla,Naâma,Aïn Témouchent,Ghardaïa,Relizane,Timimoun,Bordj Badji Mokhtar,Ouled Djellal,Béni Abbès,In Salah,In Guezzam,Touggourt,Djanet,El M'Ghair,El Menia,Aflou,Barika,El Kantara,Bir El Ater,El Aricha,Ksar Chellala,Aïn Ouessara,Messaad,Ksar El Boukhari,Bou Saâda,El Abiodh Sidi Cheikh".split(',')];
+const L={hi:['مرحباً بك في وسيط Wassit! سوقك لبيع وكراء السكنات: اعرض سكنك للبيع أو للكراء، واشترِ أو استأجر بأمان، ونحن الوسيط بينكما.','Bienvenue chez Wassit ! Vendez et louez vos skins, nous faisons l’intermédiaire.','Welcome to Wassit! Sell and rent your skins with us as your middleman.'],
+shop:['العروض','Offres','Offers'],add:['أضف','Ajouter','Add'],chat:['الإدارة 💬','Support 💬','Support 💬'],adm:['التحكم','Admin','Admin'],title:['اسم السكن','Nom du skin','Skin name'],price:['السعر (ومدة الكراء)','Prix (et durée)','Price (and duration)'],contact:['رقم هاتفك (تراه الإدارة فقط)','Votre téléphone (admin seulement)','Your phone (admin only)'],place:['المكان','Lieu','Location'],nophone:['لا تكتب رقم هاتف في المنشور أو صوره. فقط الصور والمكان والسعر والولاية.','Aucun numéro dans l’annonce ou les photos : photos, lieu, prix et wilaya uniquement.','No phone numbers in the post or photos: only photos, location, price and wilaya.'],phone:['ممنوع كتابة أرقام الهاتف هنا','Numéros de téléphone interdits ici','Phone numbers are not allowed here'],copy:['نسخ رقم بريدي موب','Copier le RIP','Copy RIP'],receipt:['أرسل المبلغ ثم أرفق صورة الوصل','Payez puis joignez le reçu','Pay, then attach the receipt'],norip:['رقم بريدي موب لم يُضف بعد','RIP pas encore ajouté','Payment number not set yet'],fee:['مبلغ الوساطة','Frais','Fee'],payset:['الدفع (بريدي موب)','Paiement (BaridiMob)','Payment (BaridiMob)'],rip:['رقم بريدي موب (RIP)','RIP BaridiMob','BaridiMob RIP'],feeR:['مبلغ الكراء (دج)','Frais location (DA)','Rent fee (DZD)'],feeS:['مبلغ البيع والشراء (دج)','Frais vente (DA)','Sale fee (DZD)'],save:['حفظ','Enregistrer','Save'],orders:['طلبات الوساطة','Demandes Wassit','Wassit requests'],give:['قبول وإرسال الرقم','Accepter et envoyer le numéro','Accept and send number'],desc:['الوصف. لا تكتب كلمة سرك','Description. Aucun mot de passe','Description. No passwords'],photo:['أضف صور السكن (حتى 3)','Photos du skin (3 max)','Skin photos (up to 3)'],upass:['كلمة سرك (6 أحرف على الأقل)','Votre mot de passe (6 min.)','Your password (6+ characters)'],need:['أنشئ كلمة سرك أو ادخل بها ثم أعد الضغط','Créez ou saisissez votre mot de passe, puis réessayez','Create or enter your password, then try again'],wil:['الولاية','Wilaya','Wilaya'],fill:['املأ كل الخانات المطلوبة','Remplissez les champs requis','Fill the required fields'],short:['كلمة السر قصيرة','Mot de passe trop court','Password too short'],wrong:['محاولات كثيرة، انتظر دقيقة','Trop d’essais, patientez','Too many tries, wait a minute'],send:['إرسال','Envoyer','Send'],name:['اسمك','Votre nom','Your name'],join:['تسجيل / دخول','Inscription / Connexion','Sign up / in'],write:['اكتب رسالتك','Votre message','Your message'],pw:['كلمة سر الإدارة','Mot de passe','Admin password'],enter:['دخول','Entrer','Enter'],adT:['الإعلان المتحرك','Annonce','Announcement'],post:['نشر','Publier','Post'],del:['حذف','Supprimer','Delete'],pending:['عروض للمراجعة','Offres en attente','Pending offers'],users:['المستخدمون','Utilisateurs','Users'],msgs:['الرسائل','Messages','Messages'],pub:['المنشورة','Publiées','Published'],out:['خروج','Déconnexion','Sign out'],close:['إغلاق','Fermer','Close'],ok:['قبول','Accepter','Accept'],no:['رفض','Refuser','Reject'],med:['طلب وساطة','Demander un Wassit','Ask a Wassit'],com:['التعليقات','Commentaires','Comments'],sale:['بيع','Vente','Sale'],rent:['كراء','Location','Rent'],all:['الكل','Tout','All'],search:['ابحث','Rechercher','Search'],empty:['لا يوجد شيء بعد','Rien pour le moment','Nothing yet'],done:['تم الإرسال','Envoyé','Sent'],fail:['تعذر الإجراء. تأكد من تسجيل الدخول والصلاحية.','Action impossible. Vérifiez la connexion et les droits.','Action failed. Check sign-in and permission.'],bad:['تحقق من البريد وكلمة السر (والاسم للحساب الجديد)','Vérifiez e-mail, mot de passe et nom','Check email, password and name'],ban:['حسابك موقوف','Compte bloqué','Account blocked']};
+const $=id=>document.getElementById(id),all=q=>document.querySelectorAll(q);
+let lang=0,db,uid,admin,offers=[],reqs=[],joins=[],members=[],chats=[],coms=[],mine=[],me,cur,img='';
+const T=k=>L[k][lang],say=k=>$('pmsg').textContent=$('msg').textContent=$('dmsg').textContent=$('lmsg').textContent=k?T(k):'';
+let unlocked=false,tries=0,imgs=[];
+async function hash(p,salt){const k=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveBits']);const b=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode(salt),iterations:200000},k,256);return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const limit=()=>{if(++tries>5){setTimeout(()=>tries=0,60000);say('wrong');return true}return false};
+const stop=()=>{const k=blocked()?'ban':(!unlocked&&!admin?'need':'');if(k==='need')$('login').showModal();if(k)say(k);return!!k};
+function el(t,x,c){const e=document.createElement(t);if(x)e.textContent=x;if(c)e.className=c;return e}
+function btn(k,f,c){const b=el('button',T(k),c);b.onclick=async()=>{b.disabled=true;try{await f()}catch(e){say('fail')}b.disabled=false};return b}
+const rows=s=>s.docs.map(d=>({...d.data(),id:d.id}));
+function card(o,acts,extra){const c=el('div','','c'+(o.type==='rent'||o.type==='كراء'?' r':''));for(const u of(o.imgs||[o.img]))if(String(u).startsWith('data:image/jpeg')){const i=el('img');i.src=u;i.alt=o.title;c.append(i)}
+c.append(el('b',o.title),el('p',T(c.classList.contains('r')?'rent':'sale')),el('p',o.price),el('small',o.w?'📍 '+o.w+' - '+W[1][o.w-1]:''),el('p',o.desc),el('p',o.place?'🏠 '+o.place:''));if(extra)c.append(el('p',extra));const r=el('div','','row');r.append(...acts.map(a=>btn(...a)));c.append(r);return c}
+const fill=(id,a)=>$(id).replaceChildren(...(a.length?a:[el('p',T('empty'))]));
+const msgs=(id,c)=>fill(id,((c&&c.msgs)||[]).map(m=>el('div',(m.a?'Wassit: ':'')+m.t,'m')));
+function drawComs(){fill('coms',coms.flatMap(u=>(u.list||[]).map((c,i)=>({...c,u,i}))).filter(c=>c.o===cur).sort((a,b)=>a.at-b.at).map(c=>{const d=el('div',c.n+': '+c.t,'m');if(admin)d.append(' ',btn('del',()=>db.doc('comments/'+c.u.id).set({list:c.u.list.filter((_,j)=>j!==c.i)})));return d}))}
+function draw(){const q=$('q').value.toLowerCase(),f=$('f').value,fw=$('fw').value;
+fill('list',offers.filter(o=>(!f||(o.type==='rent'||o.type==='كراء'?'rent':'sale')===f)&&String(o.title).toLowerCase().includes(q)&&(!fw||o.w===fw)).map(o=>card(o,[['com',()=>{cur=o.id;drawComs();$('dlg').showModal()}],['med',()=>{if(stop())return;openPay(o)},'p']])));
+msgs('thread',mine);drawComs();if(!admin)return;
+fill('pend',reqs.map(o=>card(o,[['ok',async()=>{const{id,contact,...d}=o;await db.doc('contacts/'+id+'-'+d.at).set({phone:contact||''});await db.doc('offers/'+id+'-'+d.at).set(d);await db.doc('requests/'+id).delete()},'p'],['no',()=>db.doc('requests/'+o.id).delete()]],'☎ '+o.contact)));
+fill('ord',orders.map(r=>card({title:r.title,type:r.type,price:r.fee+' DZD',desc:(joins.find(u=>u.id===r.id)||{}).name||'',imgs:[r.img]},[['give',async()=>{const c=contacts.find(x=>x.id===r.offer);if(!c)throw 0;await send(r.id,'✅ '+r.title+' ☎ '+c.phone,true);await db.doc('orders/'+r.id).delete()},'p'],['no',async()=>{await send(r.id,'❌ '+r.title,true);await db.doc('orders/'+r.id).delete()}]])));
+fill('pub',offers.map(o=>card(o,[['del',async()=>{await db.doc('offers/'+o.id).delete();await db.doc('contacts/'+o.id).delete()}]],'☎ '+((contacts.find(c=>c.id===o.id)||{}).phone||'-'))));
+fill('people',joins.map(u=>{const m=members.find(x=>x.id===u.id),d=el('div',u.name+(m?(m.ok?' ✅':' ⛔'):' ⏳'),'m row');d.append(btn('ok',()=>db.doc('members/'+u.id).set({ok:true})),btn('del',()=>db.doc('members/'+u.id).set({ok:false})));return d}));
+const w=$('who').value;$('who').replaceChildren(...chats.map(c=>{const o=el('option',(joins.find(u=>u.id===c.id)||{}).name||c.id.slice(0,8));o.value=c.id;return o}));if(chats.some(c=>c.id===w))$('who').value=w;msgs('athread',chats.find(c=>c.id===$('who').value))}
+async function send(id,t,a){if(!db||!id||!t)throw 0;const r=db.doc('chats/'+id),s=await r.get(),m=s.exists?[...s.data().msgs]:[];m.push({t,a,at:Date.now()});await r.set({msgs:m.slice(-60)});say('done')}
+function go(v){all('section').forEach(s=>s.hidden=s.id!==v);all('nav button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));say();scrollTo({top:0,behavior:'smooth'})}
+function tr(){document.documentElement.lang=['ar','fr','en'][lang];document.documentElement.dir=lang?'ltr':'rtl';all('[data-t]').forEach(e=>e.textContent=T(e.dataset.t));all('[data-p]').forEach(e=>e.placeholder=T(e.dataset.p));$('q').placeholder=T('search');
+for(const[id,ks]of[['f',['all','sale','rent']],['type',['sale','rent']]]){const v=$(id).value;$(id).replaceChildren(...ks.map(k=>{const o=el('option',T(k));o.value=k==='all'?'':k;return o}));if(v)$(id).value=v}for(const id of['w','fw']){const v=$(id).value;$(id).replaceChildren(...['',...W[lang?1:0]].map((n,i)=>{const o=el('option',i?i+' - '+n:T('wil'));o.value=i?String(i):'';return o}));$(id).value=v}say();draw()}
+const act=(id,f)=>$(id).onclick=async()=>{try{await f()}catch(e){say('fail')}};
+all('nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));
+$('lang').onchange=e=>{lang=+e.target.value;try{localStorage.lang=lang}catch(x){}tr()};
+$('theme').onclick=()=>{const r=document.documentElement,d=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme:dark)').matches;r.dataset.theme=d?'light':'dark'};
+$('q').oninput=$('f').onchange=$('fw').onchange=$('who').onchange=draw;$('close').onclick=()=>$('dlg').close();$('lclose').onclick=()=>$('login').close();$('openlogin').onclick=()=>$('login').showModal();
+$('file').onchange=async e=>{imgs=[];$('prev').replaceChildren();for(const f of[...e.target.files].slice(0,3))try{const b=await createImageBitmap(f),k=Math.min(1,480/Math.max(b.width,b.height)),c=el('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);const u=c.toDataURL('image/jpeg',.6),i=el('img');i.src=u;i.width=90;imgs.push(u);$('prev').append(i)}catch(x){say('fail')}};
+const blocked=()=>members.some(m=>m.id===uid&&m.ok===false);
+$('form').onsubmit=e=>e.preventDefault();
+$('pubbtn').onclick=async()=>{const form=$('form');if(!form.checkValidity()){form.reportValidity();return say('fill')}if(['title','price','desc','place'].some(n=>hasPhone(form.elements[n].value)))return say('phone');if(stop())return;try{await db.doc('requests/'+uid).set({...Object.fromEntries(new FormData(form)),imgs,at:Date.now()});form.reset();imgs=[];$('prev').replaceChildren();say('done')}catch(x){say('fail')}};
+act('join',async()=>{const name=$('name').value.trim(),email=$('email').value.trim(),p=$('upw').value,au=firebase.auth();if(p.length<6)return say('short');
+try{await au.signInWithEmailAndPassword(email,p)}catch(x){if(!name)return say('bad');try{await au.createUserWithEmailAndPassword(email,p)}catch(y){return say('bad')}}
+if(name){await db.doc('join/'+au.currentUser.uid).set({name});me=name;$('name').value=name}$('upw').value='';$('login').close();say('done')});
+act('sendmsg',async()=>{if(stop())return;await send(uid,$('say').value.trim(),false);$('say').value=''});
+act('sendreply',async()=>{await send($('who').value,$('reply').value.trim(),true);$('reply').value=''});
+act('sendcom',async()=>{if(stop())return;const t=$('com').value.trim();if(!t)return;if(!admin&&hasPhone(t))return say('phone');const r=db.doc('comments/'+uid),s=await r.get(),list=s.exists?[...s.data().list]:[];list.push({o:cur,t,n:me||$('name').value.trim()||'👤',at:Date.now()});await r.set({list:list.slice(-60)});$('com').value='';say('done')});
+for(const[i,b]of[['com','sendcom'],['say','sendmsg'],['reply','sendreply'],['upw','join']])$(i).onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();$(b).click()}};
+act('adpost',()=>db.doc('ads/main').set({text:$('adtext').value.trim()}));act('addel',()=>db.doc('ads/main').delete());
+const watch=(ref,f)=>ref.onSnapshot(f,()=>say('fail'));
+act('go',async()=>{if(!uid){$('login').showModal();return}if(!(await db.doc('admins/'+uid).get()).exists)return say('fail');
+admin=true;$('gate').hidden=true;$('panel').hidden=false;for(const[n,f]of[['requests',a=>reqs=a],['join',a=>joins=a],['chats',a=>chats=a],['orders',a=>orders=a],['contacts',a=>contacts=a]])watch(db.collection(n),s=>{f(rows(s));draw()})});
+const pages=['shop','add','chat','adm'];let cp=0,tx=null,ty=0;
+const base=go;go=v=>{const n=pages.indexOf(v);document.documentElement.style.setProperty('--dx',((n>cp)===(lang>0)?'':'-')+'60px');cp=n;base(v)};
+const area=document.querySelector('main');
+area.addEventListener('touchstart',e=>{tx=e.touches.length>1||e.target.closest('input,textarea,select,dialog')?null:e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+area.addEventListener('touchend',e=>{if(tx===null)return;const x=e.changedTouches[0].clientX-tx,y=e.changedTouches[0].clientY-ty;tx=null;if(Math.abs(x)<60||Math.abs(x)<Math.abs(y)*1.5)return;const n=cp+((x<0)===(lang>0)?1:-1);if(pages[n])go(pages[n])},{passive:true});
+let orders=[],contacts=[],pay={},cur2,rc='';
+const hasPhone=t=>/(\d[\s.\-]?){9,}/.test(t.replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)));
+const isRent=o=>o.type==='rent'||o.type==='كراء',feeOf=o=>isRent(o)?pay.rent||500:pay.sale||1000;
+function openPay(o){cur2=o;rc='';$('rc').value='';say();$('payinfo').textContent=o.title+'\n'+T('fee')+': '+feeOf(o)+' DZD\nBaridiMob: '+(pay.rip||T('norip'));$('pay').showModal()}
+async function shrink(f,max){const b=await createImageBitmap(f),k=Math.min(1,max/Math.max(b.width,b.height)),c=el('canvas');c.width=b.width*k;c.height=b.height*k;c.getContext('2d').drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.6)}
+$('rc').onchange=async e=>{rc='';try{rc=await shrink(e.target.files[0],900)}catch(x){say('fail')}};
+act('order',async()=>{if(stop())return;if(!pay.rip)return say('norip');if(!rc)return say('receipt');await db.doc('orders/'+uid).set({offer:cur2.id,title:cur2.title,type:cur2.type,fee:feeOf(cur2),img:rc,at:Date.now()});await send(uid,'🧾 '+T('med')+': '+cur2.title,false);$('pay').close();go('chat');say('done')});
+act('savepay',()=>db.doc('settings/pay').set({rip:$('rip').value.trim(),rent:+$('feeR').value||500,sale:+$('feeS').value||1000}));
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(pay.rip||'');say('done')}catch(x){say('fail')}};
+$('pclose').onclick=()=>$('pay').close();$('enter').onclick=()=>$('splash').remove();
+try{lang=+localStorage.lang||0}catch(x){}$('lang').value=lang;tr();go('shop');
+(()=>{firebase.initializeApp({apiKey:"AIzaSyBdcz73ZDdwwVaMr1UkDloLRSnIvSXed3w",authDomain:"wassit-6cc17.firebaseapp.com",projectId:"wassit-6cc17",storageBucket:"wassit-6cc17.firebasestorage.app",messagingSenderId:"166279067271",appId:"1:166279067271:web:ba23db7d82618d6dda2a22"});
+db=firebase.firestore();
+firebase.auth().onAuthStateChanged(u=>{if(!u)return;uid=u.uid;unlocked=true;watch(db.doc('chats/'+uid),s=>{mine=s.exists?s.data():null;draw()});watch(db.doc('join/'+uid),s=>{if(s.exists){me=s.data().name;$('name').value=me}})});
+$('logout').onclick=async()=>{await firebase.auth().signOut();location.reload()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js');
+watch(db.collection('offers'),s=>{offers=rows(s).sort((a,b)=>b.at-a.at);draw()});watch(db.collection('comments'),s=>{coms=rows(s);draw()});watch(db.collection('members'),s=>{members=rows(s);draw()});
+watch(db.doc('settings/pay'),s=>{pay=s.exists?s.data():{};$('rip').value=pay.rip||'';$('feeR').value=pay.rent||500;$('feeS').value=pay.sale||1000});
+let timer;watch(db.doc('ads/main'),s=>{clearTimeout(timer);const a=$('ad');a.hidden=!s.exists||!s.data().text;if(a.hidden)return;const x=el('span',s.data().text);a.replaceChildren(x);timer=setTimeout(()=>a.hidden=true,6000)})})();
+</script></body></html>
